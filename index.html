@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0E1420">
+<meta name="theme-color" content="#FBF3E2">
 <title>Fear Reset AI</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -12,8 +12,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#0E1420; --panel:#17202F; --panel2:#1E2A3C; --line:#2A3850;
@@ -157,6 +155,43 @@ canvas.chart{width:100%;height:170px;background:var(--panel2);border-radius:12px
 .phase-timer{font-family:'Bricolage Grotesque';font-size:3rem;font-weight:700;text-align:center;margin:10px 0}
 hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 </style>
+<style>
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-400-normal.woff2)}@font-face{font-family:DM;src:url(fonts/dm-sans-latin-600-normal.woff2);font-weight:600 700}
+@font-face{font-family:LR;src:url(fonts/lora-latin-400-normal.woff2)}
+:root{--night:#FBF3E2;--panel:#FFFBF1;--panel2:#FFFBF1;--line:#E5D9BD;--ink:#33402F;--ink-dim:#6D7462;--amber:#C4603C;--amber-deep:#A94E2E;--calm:#557A47;--alert:#B4533B}
+body,button,input,textarea,select,.btn,nav button{font-family:DM,system-ui,sans-serif!important}
+h1,h2,h3,.display,.bignum,.rungnum,.wordmark{font-family:LR,Georgia,serif!important}
+body{background:linear-gradient(180deg,#F8E7D2 0%,#FBF3E2 38%,#FBF3E2 100%) fixed}
+#stars,.groundline{display:none}
+.wm-orb{background:#F2B45A;box-shadow:0 0 0 5px rgba(242,180,90,.25);animation:none}
+#horizonGlow{height:250px;background:url(meadow.svg) bottom center/cover no-repeat;bottom:56px}
+#app{padding:22px 22px 150px}
+h1{font-weight:400;font-size:2rem;line-height:1.22;background:none;-webkit-text-fill-color:var(--ink);margin:4px 0 8px}
+h3{font-weight:400;font-size:1.15rem}
+.card{background:#FFFBF1;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 20px -14px rgba(90,80,40,.35)}
+.card.plain{background:none;border:0;box-shadow:none;padding:0}
+.btn{border-radius:999px;color:#FFF8EC;box-shadow:none}.btn.sm{color:#FFF8EC}
+.btn.ghost{color:var(--ink)}
+#panicBtn{background:#FFFBF1}
+nav{background:#FFFBF1;border-top:1px solid var(--line)}
+nav button.active{color:var(--amber)}nav button.active .ic{text-shadow:none}
+.ladder-rung{border-radius:999px;width:78%;margin-bottom:14px;background:#EFE6CF;border-color:#D8CBA8;box-shadow:0 5px 0 #CDBF9A;opacity:1}
+.ladder-rung:nth-of-type(even){margin-left:22%}
+.ladder-rung.locked{opacity:1;color:var(--ink-dim);box-shadow:0 3px 0 #D8CBA8}
+.bodymap .zone{fill:#D9E3C4;stroke:#8FAB72}
+.orbstage{background:linear-gradient(180deg,#FDF4E4 0%,#EEF0D9 70%,#DCE6C4 100%);border-color:var(--line);box-shadow:none}
+.orb{background:radial-gradient(circle at 35% 30%,#FFD9A8,#E07F45 55%,#B9552C);box-shadow:0 0 24px 6px rgba(224,127,69,.3)}
+.orb.idle{animation:orbFloat 6s ease-in-out infinite}
+.orb.calmmode{background:radial-gradient(circle at 35% 30%,#E4F2CF,#7FA866 55%,#4F7340);box-shadow:0 0 28px 8px rgba(110,150,85,.3)}
+.orbtrail{background:radial-gradient(circle,rgba(224,127,69,.3),transparent 70%)}
+.stagehint{color:#4F5848}
+.overlay{background:linear-gradient(180deg,#F8E7D2,#FBF3E2 45%,#EAF0D8)}
+input[type=text],textarea,select,input[type=password]{border-radius:14px}
+.stat{box-shadow:0 6px 16px -12px rgba(90,80,40,.35);border:1px solid var(--line)}
+canvas.chart{background:#FBF5E6}
+.btn.calmbtn{color:#FFF8EC}.btn.danger{color:#FFF8EC}
+.ladder-rung.done{border-color:var(--calm);background:#E3EBCB}
+</style>
 </head>
 <body>
 <button id="panicBtn" onclick="App.emergency()">◉ Reset</button>
@@ -168,7 +203,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 <nav id="nav">
   <button data-s="home" class="active"><span class="ic">⌂</span>Home</button>
   <button data-s="session"><span class="ic">◉</span>Session</button>
-  <button data-s="ladder"><span class="ic">⋮</span>Ladder</button>
+  <button data-s="ladder"><span class="ic">⋮</span>Path</button>
   <button data-s="body"><span class="ic">✚</span>Body</button>
   <button data-s="dash"><span class="ic">◫</span>Progress</button>
   <button data-s="coach"><span class="ic">✦</span>Coach</button>
@@ -180,7 +215,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 /* ============ AMBIENT STARFIELD ============ */
 const Stars = {
   start(){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    return; // stars are not used in the meadow look
     const c=document.getElementById('stars'), x=c.getContext('2d');
     let W,H,pts=[];
     const size=()=>{ W=c.width=innerWidth; H=c.height=innerHeight;
@@ -670,10 +705,10 @@ const Charts = {
     c.width=W*dpr; c.height=H*dpr;
     const x=c.getContext('2d'); x.scale(dpr,dpr);
     x.clearRect(0,0,W,H);
-    x.strokeStyle='#2A3850'; x.lineWidth=1;
+    x.strokeStyle='#E5D9BD'; x.lineWidth=1;
     for(let i=0;i<=2;i++){ const y=14+(H-28)*i/2; x.beginPath();x.moveTo(30,y);x.lineTo(W-10,y);x.stroke();
-      x.fillStyle='#9AA7B8'; x.font='10px Inter'; x.fillText(String(Math.round(maxY-maxY*i/2)),8,y+3); }
-    if(!series.length){ x.fillStyle='#9AA7B8'; x.fillText('No sessions yet',W/2-38,H/2); return; }
+      x.fillStyle='#6D7462'; x.font='10px Inter'; x.fillText(String(Math.round(maxY-maxY*i/2)),8,y+3); }
+    if(!series.length){ x.fillStyle='#6D7462'; x.fillText('No sessions yet',W/2-38,H/2); return; }
     const px=i=>30+(W-46)*(series.length===1?0.5:i/(series.length-1));
     const py=v=>14+(H-28)*(1-v/maxY);
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -694,10 +729,10 @@ const Charts = {
   },
   drawAll(){
     const ss=App.data.sessions;
-    this.line('chFear', ss.filter(s=>s.sudAfter!=null).map(s=>s.sudAfter), '#F2A65A', 10);
+    this.line('chFear', ss.filter(s=>s.sudAfter!=null).map(s=>s.sudAfter), '#C4603C', 10);
     const rec=ss.filter(s=>s.recoverySec!=null).map(s=>Math.round(s.recoverySec/60*10)/10);
-    this.line('chRec', rec, '#8FBF9F', Math.max(5,...rec,1));
-    this.line('chEnj', ss.filter(s=>s.enjoy!=null).map(s=>s.enjoy), '#8FBF9F', 10);
+    this.line('chRec', rec, '#557A47', Math.max(5,...rec,1));
+    this.line('chEnj', ss.filter(s=>s.enjoy!=null).map(s=>s.enjoy), '#557A47', 10);
   }
 };
 
@@ -1057,15 +1092,11 @@ const Views = {
     const last=ss[n-1];
     if(App.needsCheckin()) return Views.checkin();
     return `<div class="wordmark"><span class="wm-orb"></span>FEAR RESET <span class="wm-ai">AI</span></div>
-    <h1>Solid ground,<br>one session at a time.</h1>
-    <div class="card" style="margin-top:14px"><div class="eyebrow" style="color:var(--calm)">Suggested next</div>
-      <p style="margin:6px 0 12px">${sug.label}</p>
-      <button class="btn" onclick="${sug.go}">Begin</button></div>
-    <div class="statgrid">
-      <div class="stat"><div class="bignum">${n}</div><div class="small dim">sessions</div></div>
-      <div class="stat"><div class="bignum">${last&&last.sudAfter!=null?last.sudAfter:'–'}</div><div class="small dim">last fear-after</div></div>
-    </div>
-    <div class="card" style="margin-top:14px"><p class="small dim">This is a personal self-help tool, not therapy. The ◉ Reset button is always top-right — using it is a skill, not a retreat.</p></div>`;
+    <h1>Good to see you.</h1>
+    <p class="dim" style="margin-bottom:20px">Feet on the ground. One small step at a time.</p>
+    <div class="card"><div class="small dim">Today's step</div><p style="margin:6px 0 14px;font-size:1.05rem">${sug.label}</p>
+      <button class="btn" onclick="${sug.go}">Begin when ready</button></div>
+    <p class="small dim" style="text-align:center">A self-help tool, not therapy.</p>`;
   },
   checkin(){
     return `<div class="eyebrow" style="color:var(--calm)">Since your last session</div>
@@ -1146,8 +1177,8 @@ const Views = {
     const L=App.data.ladder;
     let firstOpen=LADDER.findIndex((_,i)=>!(L[i]&&L[i].done));
     if(firstOpen===-1) firstOpen=LADDER.length;
-    return `<div class="eyebrow">Height ladder</div><h1>Rung by rung</h1>
-    <p class="dim small" style="margin-bottom:12px">Each rung pairs the material with paced breathing (feature 7). A rung unlocks when the previous one is done. Repeat rungs as often as you like — repetition is the point.</p>
+    return `<div class="eyebrow">Your path</div><h1>Stone by stone</h1>
+    <p class="dim small" style="margin-bottom:12px">Each stone pairs the material with paced breathing. The next stone opens when you finish one. Revisit stones as often as you like — repetition is the point.</p>
     ${LADDER.map((r,i)=>{
       const st=L[i]||{}, locked=i>firstOpen;
       const enjoyable=st.done&&st.after<=4;
@@ -1184,15 +1215,18 @@ const Views = {
     App.go('ladder');
   },
   body(){
-    return `<div class="eyebrow">Body mapping</div><h1>Where fear lives</h1>
+    return `<div class="eyebrow">Body check</div><h1>Where you feel it</h1>
     <p class="dim small" style="margin-bottom:12px">Marks from your most recent session. You mark these at the end of every recall/rewind session — compare over time in Progress.</p>
     <div class="card"><div id="bmView"></div></div>
     <div class="card"><h3 class="small">History</h3>${
       App.data.sessions.filter(s=>s.bodyMarks&&s.bodyMarks.length).slice(-6).reverse().map(s=>
-        `<p class="small dim" style="margin-top:6px">${App.fmtDate(s.date)} — ${s.bodyMarks.join(', ')}</p>`).join('')||'<p class="small dim">Nothing marked yet.</p>'
+        `<p class="small dim" style="margin-top:6px">${App.fmtDate(s.date)} — ${s.bodyMarks.join(', ')}</p>`).join('')||'<p class="small dim">Nothing yet. After a session you can tap where you felt it.</p>'
     }</div>`;
   },
   dash(){
+    if(!App.data.sessions.length) return `<div class="eyebrow">Progress</div><h1>Your story starts here.</h1>
+    <p class="dim" style="margin-bottom:18px">After your first session you will see how you felt and how quickly you settled.</p>
+    <button class="btn" onclick="App.go('session')">Choose a session</button>`;
     const ss=App.data.sessions;
     const avgRec=ss.filter(s=>s.recoverySec).map(s=>s.recoverySec);
     const rungsDone=Object.values(App.data.ladder).filter(r=>r.done).length;
